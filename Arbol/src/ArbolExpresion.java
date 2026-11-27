@@ -443,8 +443,15 @@ public class ArbolExpresion {
      *
      * @param expresiones las expresiones de prueba ya leídas del JSON.
      */
+    /**
+     * carga las formulas las procesa y imprime
+     * @param expresiones array de expreciones a procesar
+     */
     public void cargarFormulasDesdeJSON(String[] expresiones) {
-        // TODO: completar este método
+    for (String expresion : expresiones){
+        System.out.println(procesarExpresion(expresion));
+    }
+
     }
 
     // ----------------------------------------------------------------
