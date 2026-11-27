@@ -1,3 +1,8 @@
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectOutputStream;
+
 /****************************************************************************
  * Palabra de honor:
  * - No he discutido ni mostrado el código de mi programa con alguien que no sea mi
@@ -457,7 +462,7 @@ public class ArbolExpresion {
     // ----------------------------------------------------------------
     // TODO 8: guardarHistorialBinario
     // ----------------------------------------------------------------
-    /**
+    /*
      * TODO 8 - Persistencia (escritura binaria) del historial de
      * expresiones evaluadas por el usuario.
      *
@@ -472,7 +477,21 @@ public class ArbolExpresion {
      *     guardaron (historial.tamano()).
      *  5) Capturar IOException e imprimir un mensaje de error si algo falla.
      */
+    /**
+     * Metodo que guarda el historial en formato binario
+     */
     public void guardarHistorialBinario() {
-        // TODO: completar este método
+        File carpeta = new File("datos");
+        if (!carpeta.exists()) {
+            carpeta.mkdirs();
+        }
+
+        try (ObjectOutputStream stream = new ObjectOutputStream(
+                new FileOutputStream("datos/historial_expresiones.dat"))) {
+            stream.writeObject(historial);
+            System.out.println("Se guardaron satisfactoriamente " +historial.tamano()+ " registros");
+        } catch (IOException e) {
+            System.out.println("Hubo un error " + e.getMessage());
+        }
     }
 }
