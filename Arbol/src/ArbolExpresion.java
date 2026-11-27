@@ -322,7 +322,19 @@ public class ArbolExpresion {
      * @return la representación en infijo (con paréntesis) de ese (sub)árbol.
      */
     public String recorridoInorden(NodoArbol nodo) {
-        // TODO: completar este método
+        if(nodo == null){
+            return "";
+        }
+        if (nodo.esHoja()){
+            return nodo.getDato();
+        }
+        if (nodo.esOperador()){
+            StringBuilder resultado = new StringBuilder();
+            resultado.append("(" + recorridoInorden(nodo.getIzquierdo()) + " " + nodo.getDato()
+                    + " " + recorridoInorden(nodo.getDerecho()) + ")");
+            return resultado.toString().trim();
+        }
+
         return "";
     }
 
