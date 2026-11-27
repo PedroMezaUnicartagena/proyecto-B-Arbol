@@ -256,7 +256,7 @@ public class ArbolExpresion {
     // ----------------------------------------------------------------
     // TODO 3: recorridoPreorden
     // ----------------------------------------------------------------
-    /**
+    /*
      * TODO 3 - Recorrido en preorden (prefijo): procesar el nodo,
      * luego el hijo izquierdo, luego el hijo derecho.
      *
@@ -273,9 +273,28 @@ public class ArbolExpresion {
      * @param nodo la raíz del (sub)árbol a recorrer.
      * @return la representación en preorden de ese (sub)árbol.
      */
+
+    /**
+     * Metodo que devuelve el recorrido en preorden de un arbol usando recursividad
+     *
+     * @param nodo el arbol que se le sacará el recorrido
+     * @return la string que representa el recorrido preorden
+     */
     public String recorridoPreorden(NodoArbol nodo) {
-        // TODO: completar este método
-        return "";
+        if (nodo == null){
+            return "";
+        }
+        StringBuilder resultado = new StringBuilder();
+        resultado.append(nodo.getDato()+" ");
+
+        if(!recorridoPreorden(nodo.getIzquierdo()).isEmpty()){
+            resultado.append(recorridoPreorden(nodo.getIzquierdo())+" ");
+        }
+        if(!recorridoPreorden(nodo.getDerecho()).isEmpty()){
+            resultado.append(recorridoPreorden(nodo.getDerecho())+ " ");
+        }
+
+        return resultado.toString().trim();
     }
 
     // ----------------------------------------------------------------
