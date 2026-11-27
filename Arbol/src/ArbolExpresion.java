@@ -386,7 +386,7 @@ public class ArbolExpresion {
     // ----------------------------------------------------------------
     // TODO 6: evaluar
     // ----------------------------------------------------------------
-    /**
+    /*
      * TODO 6 - Evaluar recursivamente el árbol y calcular su resultado
      * numérico.
      *
@@ -402,8 +402,27 @@ public class ArbolExpresion {
      * @param nodo la raíz del (sub)árbol a evaluar.
      * @return el valor numérico de esa (sub)expresión.
      */
+
+    /**
+     * metodo que retorna el resultado de una expresion evaluandula recursivamente
+     * @param nodo arbol que se va a evaluar
+     * @return retorna el resultado de la expresion evaluada
+     */
     public double evaluar(NodoArbol nodo) {
-        // TODO: completar este método
+        if (nodo == null){
+            return 0.0;
+        }
+        if(nodo.esHoja()){
+            return Double.parseDouble(nodo.getDato());
+        }
+        if(nodo.esOperador()){
+            switch (nodo.getDato()) {
+                case "+": return evaluar(nodo.getIzquierdo()) + evaluar(nodo.getDerecho());
+                case "-": return evaluar(nodo.getIzquierdo()) - evaluar(nodo.getDerecho());
+                case "*": return evaluar(nodo.getIzquierdo()) * evaluar(nodo.getDerecho());
+                case "/": return evaluar(nodo.getIzquierdo()) / evaluar(nodo.getDerecho());
+            }
+        }
         return 0.0;
     }
 
