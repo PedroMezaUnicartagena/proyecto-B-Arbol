@@ -193,7 +193,7 @@ public class ArbolExpresion {
     // ----------------------------------------------------------------
     // TODO 2: construirArbol
     // ----------------------------------------------------------------
-    /**
+    /*
      * TODO 2 - Construir el árbol binario de expresión a partir de la
      * expresión ya convertida a postfija.
      *
@@ -218,8 +218,38 @@ public class ArbolExpresion {
      * @param postfija la expresión en notación postfija, con tokens separados por un espacio.
      * @return la raíz del árbol de expresión construido.
      */
+
+    /**
+     * Metodo que construye el arbol toma como base la expresion postfija la convierte a tokens
+     * y retorna el arbol construido
+     * @param postfija expresion postfija a ser convertida
+     * @return retorna el arbol
+     */
     public NodoArbol construirArbol(String postfija) {
-        // TODO: completar este método
+        if (postfija==null || postfija.trim().isEmpty()) {
+            return null;
+        }
+
+        String[] tokens = postfija.trim().split("\\s+");
+        Pila<NodoArbol> nodos = new Pila<NodoArbol>();
+
+        for(String token : tokens){
+            if(esOperadorToken(token)){
+                NodoArbol hijoDerecho = nodos.desapilar();
+                NodoArbol hijoIzquierdo = nodos.desapilar();
+                NodoArbol miNodo = new NodoArbol(token);
+                miNodo.setDerecho(hijoDerecho);
+                miNodo.setIzquierdo(hijoIzquierdo);
+                nodos.apilar(miNodo);
+            } else if (!esOperadorToken(token)) {
+                NodoArbol hoja = new NodoArbol(token);
+                nodos.apilar(hoja);
+            }
+        }
+
+        if(!nodos.estaVacia()){
+            return nodos.desapilar();
+        }
         return null;
     }
 
