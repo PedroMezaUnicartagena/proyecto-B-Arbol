@@ -300,7 +300,7 @@ public class ArbolExpresion {
     // ----------------------------------------------------------------
     // TODO 4: recorridoInorden
     // ----------------------------------------------------------------
-    /**
+    /*
      * TODO 4 - Recorrido en inorden (infijo), agregando paréntesis
      * para que el resultado sea una expresión válida y sin ambigüedad.
      *
@@ -320,6 +320,12 @@ public class ArbolExpresion {
      *
      * @param nodo la raíz del (sub)árbol a recorrer.
      * @return la representación en infijo (con paréntesis) de ese (sub)árbol.
+     */
+
+    /**
+     * Metodo que devuelve el recorrido inorden usando recursividad
+     * @param nodo arbol que se le hara el recorrido
+     * @return string con el recorrido inorden
      */
     public String recorridoInorden(NodoArbol nodo) {
         if(nodo == null){
@@ -355,8 +361,25 @@ public class ArbolExpresion {
      * @param nodo la raíz del (sub)árbol a recorrer.
      * @return la representación en postorden de ese (sub)árbol.
      */
+    /**
+     * metodo que devuelve el recorrido postorden usando recursividad
+     * @param nodo arbol que se le hara el recorrido
+     * @return el string con el recorrido postorden
+     */
     public String recorridoPostorden(NodoArbol nodo) {
-        // TODO: completar este método
+        if(nodo == null){
+            return "";
+        }
+        if (nodo.esHoja()){
+            return nodo.getDato();
+        }
+        if (nodo.esOperador()){
+            StringBuilder resultado = new StringBuilder();
+            resultado.append(recorridoPostorden(nodo.getIzquierdo()) + " " + recorridoPostorden(nodo.getDerecho())
+                    + " " + nodo.getDato());
+            return resultado.toString().trim();
+        }
+
         return "";
     }
 
