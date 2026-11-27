@@ -1,3 +1,24 @@
+/****************************************************************************
+ * Palabra de honor:
+ * - No he discutido ni mostrado el código de mi programa con alguien que no sea mi
+ *   compañero de CIPA, Profesor o con el monitor asignado a este curso.
+ * - No he utilizado código obtenido de otro u otros estudiantes,
+ *   o cualquier otra fuente no autorizada, ya sea modificado o sin modificar.
+ * - Si llego a hacer uso de código de IA Generativa, debo indicar con exactitud
+ *   qué análisis del código realicé.
+ * - Si cualquier código o documentación utilizada en mi programa no es de mi autoría,
+ *   debo señalarlo claramente con una cita apropiada en los comentarios de mi programa.
+ * - No copio y pego código de IA generativa sin analizarlo.
+ *
+ * <Pedro Alfonso Meza Gonzalez – 7502420034> (integrante 1)
+ * <Ivan Dario Puerta Alvarez – 7502420022> (integrante 2)
+ * <Steven David Mestra Mendoza - 7502623003> (integrante 3)
+ * <Maria Camila Lopez Villa - > (integrante 4)
+ *
+ ****************************************************************************/
+
+import java.nio.charset.StandardCharsets;
+
 /**
  * TAD Árbol binario de expresión para el Motor de Evaluación de Fórmulas.
  *
@@ -76,7 +97,7 @@ public class ArbolExpresion {
     // ----------------------------------------------------------------
     // TODO 1: convertirAPostfija
     // ----------------------------------------------------------------
-    /**
+    /*
      * TODO 1 - Convertir una expresión infija con paréntesis a su
      * forma postfija (algoritmo shunting-yard simplificado).
      *
@@ -115,9 +136,58 @@ public class ArbolExpresion {
      * @param infija la expresión con paréntesis digitada por el usuario.
      * @return la expresión equivalente en notación postfija, con tokens separados por un espacio.
      */
+
+    /**
+     * Convierte una expresion infija en postfija
+     * @param infija expresion
+     * @return retorna la expresion postfija
+     */
     public String convertirAPostfija(String infija) {
-        // TODO: completar este método
-        return "";
+        StringBuilder salida = new StringBuilder();
+        Pila<Character> pendientes = new Pila<Character>();
+        StringBuilder numeroActual = new StringBuilder();
+
+        for (int i =0;i<infija.length();i++){
+            Character c = infija.charAt(i);
+            if (Character.isWhitespace(c)){
+                continue;
+            }
+            if(Character.isDigit(c) || c == '.'){
+                numeroActual.append(c);
+                continue;
+            }
+            if (!numeroActual.isEmpty()){
+                salida.append(numeroActual+" ");
+                numeroActual.setLength(0);
+            }
+
+            if (c == '(') {
+                pendientes.apilar(c);
+            } else if ( c == ')' ) {
+                while (!pendientes.estaVacia()){
+                    Character desapilado = pendientes.desapilar();
+                    if(desapilado!='('){
+                        salida.append(desapilado+" ");
+                    }
+                }
+            } else if (esOperador(c)) {
+                while (!pendientes.estaVacia() && pendientes.verTope() != '(' && precedencia(pendientes.verTope()) >= precedencia(c)){
+                    salida.append(pendientes.desapilar()+ ' ');
+
+                }
+                pendientes.apilar(c);            }
+        }
+
+        if (!numeroActual.isEmpty()){
+            salida.append(numeroActual+" ");
+            numeroActual.setLength(0);
+        }
+
+        while (!pendientes.estaVacia()){
+            salida.append(pendientes.desapilar()+ " ");
+        }
+
+        return salida.toString().trim();
     }
 
     // ----------------------------------------------------------------
@@ -165,7 +235,7 @@ public class ArbolExpresion {
      *  2) Caso recursivo: construye el resultado como el dato del
      *     nodo, seguido (si no está vacío) del resultado recursivo
      *     sobre el hijo izquierdo, seguido (si no está vacío) del
-     *     resultado recursivo sobre el hijo derecho — separando cada
+     *     result=3 4 +ado recursivo sobre el hijo derecho — separando cada
      *     parte con un espacio.
      *
      * Ejemplo: para el árbol de "3 4 +", el resultado debe ser "+ 3 4".
